@@ -94,6 +94,7 @@ namespace sound_visualization
         private void InitializeNotifyIcon()
         {
             notifyIcon = new NotifyIcon();
+            
             contextMenu = new ContextMenuStrip();
 
             notifyIcon.DoubleClick += OnShowForm;
@@ -101,7 +102,7 @@ namespace sound_visualization
             contextMenu.Items.Add("Show/Transparent", null, OnShowMenuItemClick);
             contextMenu.Items.Add("Exit", null, OnExitMenuItemClick);
             notifyIcon.ContextMenuStrip = contextMenu;
-            notifyIcon.Icon = this.Icon;
+            notifyIcon.Icon = this.Icon ?? SystemIcons.Application;
             notifyIcon.Text = "Audio Visualizer";
             notifyIcon.Visible = true;
         }
@@ -378,6 +379,8 @@ namespace sound_visualization
 
         private void Spectrum_Resize(object? sender, EventArgs e)
         {
+            if (_control is null) return;
+
             float currentHeight = this.ClientSize.Height * _maxHeightRatio;
             _control.UpdateSize(currentHeight, Spectrum.ClientSize.Width, Spectrum.ClientSize.Height);
 
